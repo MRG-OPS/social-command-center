@@ -100,7 +100,7 @@ $('#sh').onclick=()=>{const p=$('#pw');const v=p.type==='password';p.type=v?'tex
 $('#lf').addEventListener('submit',async e=>{e.preventDefault();const em=$('#em').value.trim(),pw=$('#pw').value;
 if(!em||!pw){$('#er').textContent='Enter your email and password.';return}
 if(!window.crypto||!crypto.subtle){$('#er').textContent='This browser can\'t open the dashboard. Try Chrome, Safari or Edge.';return}
-busy(true);try{const vault=await getJSON('vault.json');const der=await unwrap(vault,em,pw);store.set(bb(der),$('#kp').checked);await launch(der)}
+busy(true);try{const vault=await getJSON('vault.json');const der=await unwrap(vault,em,pw);store.set(bb(der),$('#kp').checked);window.__SCC_CRED={email:em,pw};await launch(der)}
 catch(err){busy(false);store.clear();$('#er').textContent=err.message==='auth'?"That email and password don't match. Try again.":"The dashboard couldn't load. Check your connection and try again."}});
 const saved=store.get();if(saved){busy(true);launch(ub(saved)).catch(()=>{store.clear();busy(false)})}
 }
