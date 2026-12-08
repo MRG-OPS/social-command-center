@@ -21,6 +21,10 @@ Commands
   handled <msg_id> ...        mark team messages as handled
   delete <path> ...           delete storage objects (paths as stored, e.g. out/<id>/x.jpg)
   list <prefix>               list storage objects under a prefix (raw/, out/)
+  progress <id> <text> [--done]  show a live progress line on the page: marks earlier steps done and this one
+                              in progress (--done marks it finished too); --reset starts a new list
+  cleanup                     delete leftover raw pieces of jobs that are done
+  haswork                     prints {"work": true|false}: unhandled team messages or requested/approved jobs not locked
 """
 import json, os, sys, time, urllib.request, urllib.error, urllib.parse
 
@@ -173,6 +177,31 @@ def main():
     elif cmd == "list":
         r = req("POST", "/storage/v1/object/list/scc", {"prefix": a[1] if len(a) > 1 else "", "limit": 1000})
         print(json.dumps({"ok": True, "items": r}, ensure_ascii=False))
+    elif cmd == "progress":
+        flags = [x for x in a[2:] if x.startswith("--")]
+        text = " ".join(x for x in a[2:] if not x.startswith("--")).strip()
+        j = get_job(a[1])
+        prog = [] if "--reset" in flags else list(j.get("progress") or [])
+        prog = [dict(x, s="done") if x.get("s") == "doing" else x for x in prog]
+        if text:
+            prog.append({"t": text, "s": "done" if "--done" in flags else "doing"})
+        patch(a[1], {"progress": prog[-12:]})
+        print(json.dumps({"ok": True, "progress": prog[-12:]}, ensure_ascii=False))
+    elif cmd == "cleanup":
+        jobs = req("GET", "/rest/v1/video_jobs?status=eq.done&select=id,files")
+        n = 0
+        for j in jobs:
+            parts = [p for f in (j.get("files") or []) for p in (f.get("parts") or [])]
+            if parts:
+                req("DELETE", "/storage/v1/object/scc", {"prefixes": parts})
+                patch(j["id"], {"files": [dict(f, parts=[]) for f in j["files"]]}); n += len(parts)
+        print(json.dumps({"ok": True, "deleted_pieces": n}))
+    elif cmd == "haswork":
+        t = now()
+        jobs = req("GET", "/rest/v1/video_jobs?status=in.(requested,approved)&select=id,lock_until")
+        msgs = req("GET", "/rest/v1/video_msgs?sender=eq.you&handled=eq.false&select=id&limit=1")
+        work = bool(msgs) or any((j.get("lock_until") or 0) <= t for j in jobs)
+        print(json.dumps({"ok": True, "work": work}))
     else:
         die("unknown command " + cmd)
 
