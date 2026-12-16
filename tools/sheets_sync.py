@@ -153,9 +153,32 @@ def checklist(wb):
         out.append({"wk": txt(ws.cell(r, hdr.column - 1).value), "m": m, "done": d is True or txt(d).lower() in ("true", "yes", "y", "done", "✓", "✔", "x")})
     return out
 
+def cc_rows(wb, first=270, last=420, cols=20):
+    """Rows A270:T420 of the "Content Calendar" tab, written the way Google Sheets
+    shows them (day numbers, "December 2026", TRUE/FALSE), for the Content board and calendar."""
+    if "Content Calendar" not in wb.sheetnames:
+        return []
+    ws = wb["Content Calendar"]
+    rows = []
+    for r in range(first, last + 1):
+        row = []
+        for c in range(1, cols + 1):
+            cell = ws.cell(r, c); v = cell.value; f = (cell.number_format or "").lower()
+            if v is None: row.append("")
+            elif isinstance(v, bool): row.append("TRUE" if v else "FALSE")
+            elif isinstance(v, (dt.datetime, dt.date)):
+                if "mmmm" in f: row.append(v.strftime("%B %Y"))
+                elif f.strip() in ("d", "dd"): row.append(str(v.day))
+                else: row.append(f"{v.month}/{v.day}/{v.year}")
+            elif isinstance(v, float) and v.is_integer(): row.append(str(int(v)))
+            else: row.append(str(v))
+        while row and row[-1] == "": row.pop()
+        rows.append(row)
+    return rows
+
 if __name__ == "__main__":
     cc = openpyxl.load_workbook(sys.argv[1], data_only=True)
     sc = openpyxl.load_workbook(sys.argv[2], data_only=True)
-    res = {"updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "kpi": kpi(cc), "cal": cal(cc), "score": score(sc), "checklist": checklist(sc)}
+    res = {"updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "kpi": kpi(cc), "cal": cal(cc), "score": score(sc), "checklist": checklist(sc), "ccRows": cc_rows(cc)}
     json.dump(res, open(sys.argv[3], "w"), ensure_ascii=False)
-    print("kpi months", len((res["kpi"] or {}).get("months", [])), "| calendar items", len(res["cal"]), "| scorecard weeks", len(res["score"] or []), "| checklist", len(res["checklist"]))
+    print("kpi months", len((res["kpi"] or {}).get("months", [])), "| calendar items", len(res["cal"]), "| scorecard weeks", len(res["score"] or []), "| checklist", len(res["checklist"]), "| content calendar rows", len(res["ccRows"]))
