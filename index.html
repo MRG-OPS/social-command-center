@@ -11,70 +11,59 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=DM+Sans:wght@400;500&family=Caveat:wght@500;600&family=Playfair+Display:wght@700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
 <style id="lgcss">
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#fbf7f4;color:#50223e;font:16px/1.55 'DM Sans',system-ui,sans-serif}
-#lg{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
-#lg .art{background:#50223e;color:#fdeeff;margin:14px;border-radius:30px;padding:clamp(28px,5vw,56px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-#lg .art::before,#lg .art::after{content:"";position:absolute;border-radius:50%;background:rgba(253,238,255,.07)}
-#lg .art::before{width:420px;height:420px;right:-140px;top:-120px}
-#lg .art::after{width:260px;height:260px;left:-90px;bottom:-80px}
-#lg .art>*{position:relative}
-#lg h1{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(34px,4.4vw,54px);line-height:1.04;margin:22px 0 12px;text-wrap:balance}
-#lg .brandrow{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-#lg .brandrow .lm{height:96px;width:auto}#lg .brandrow .lc{height:46px;width:auto}
-#lg .brandrow i{width:1px;height:60px;background:rgba(253,238,255,.3)}
-#lg .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px;max-width:520px}
-#lg .cards div{border-radius:18px;padding:14px;color:#50223e}
-#lg .cards b{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:24px;display:block}
-#lg .cards span{font-size:12px}
-#lg .side{display:flex;align-items:center;justify-content:center;padding:28px 18px}
-#lg form{width:100%;max-width:400px}
-#lg .logos{display:flex;align-items:center;gap:14px;margin-bottom:26px}
-#lg .logos .lm{height:62px;width:auto}#lg .logos .lc{height:30px;width:auto}
-#lg .logos i{width:1px;height:34px;background:rgba(80,34,62,.18)}
-#lg h2{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:30px;margin:0 0 6px}
-#lg p{margin:0 0 22px;color:#86677a}
-#lg label{display:block;font-size:14px;margin:14px 0 6px}
-#lg input[type=email],#lg input[type=password],#lg input[type=text]{width:100%;min-height:50px;border:1px solid rgba(80,34,62,.16);border-radius:16px;padding:12px 16px;font:inherit;font-size:16px;color:#50223e;background:#fff}
-#lg input:focus{outline:2px solid #50223e;outline-offset:1px}
-#lg .pw{position:relative}#lg .pw button{position:absolute;right:8px;top:8px;height:34px;border:0;background:#f4ebe6;border-radius:12px;padding:0 12px;cursor:pointer;font:inherit;font-size:13px;color:#50223e}
-#lg .keep{display:flex;gap:10px;align-items:center;margin:16px 0 20px;font-size:14px;color:#86677a}
-#lg .keep input{width:18px;height:18px;accent-color:#50223e}
-#lg .go{width:100%;min-height:52px;border:0;border-radius:999px;background:#50223e;color:#fdeeff;font:inherit;font-size:16px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
-#lg .go[disabled]{opacity:.7;cursor:default}
-#lg .err{min-height:24px;margin-top:12px;color:#a5423c;font-size:14px}
-#lg .fine{font-size:12px;color:#86677a;margin-top:22px;line-height:1.5}
-#lg .sp{width:16px;height:16px;border:2px solid rgba(253,238,255,.4);border-top-color:#fdeeff;border-radius:50%;animation:sp 1s linear infinite;display:none}
+html,body{margin:0;min-height:100%;background:#2e1225;color:#fff7f3;font:16px/1.55 'DM Sans',system-ui,sans-serif}
+#lg{position:relative;min-height:100vh;display:grid;place-items:center;padding:28px 16px 70px;overflow:hidden}
+#lg .sky{position:fixed;inset:0;background:radial-gradient(120% 90% at 10% 0%,#7a3a62 0%,#50223e 45%,#2e1225 100%);overflow:hidden;pointer-events:none}
+#lg .sky i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.7;animation:lgd 26s ease-in-out infinite alternate}
+#lg .sky i:nth-child(1){width:640px;height:480px;right:-60px;top:60px;background:radial-gradient(circle at 40% 40%,#f8d9c2,#e9a9b0 55%,transparent 72%)}
+#lg .sky i:nth-child(2){width:560px;height:440px;left:12%;bottom:-180px;background:radial-gradient(circle,#c98aa8,transparent 70%)}
+#lg .sky i:nth-child(3){width:380px;height:300px;left:-80px;top:20%;background:radial-gradient(circle,#f3c9c9,transparent 70%);opacity:.35}
+@keyframes lgd{to{transform:translate(-50px,30px) scale(1.06)}}
+#lg form{position:relative;width:100%;max-width:420px;padding:40px 36px 28px;border-radius:26px;background:rgba(255,244,242,.09);border:1px solid rgba(255,232,228,.22);-webkit-backdrop-filter:blur(26px) saturate(140%);backdrop-filter:blur(26px) saturate(140%);box-shadow:0 20px 60px rgba(16,4,12,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+#lg .logos{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:26px}
+#lg .logos img{filter:brightness(0) invert(1);opacity:.92}#lg .logos .lm{height:58px;width:auto}#lg .logos .lc{height:28px;width:auto}
+#lg .logos i{width:1px;height:34px;background:rgba(255,232,228,.3)}
+#lg h1{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:30px;line-height:1.15;margin:0;text-align:center;letter-spacing:-.01em}
+#lg .sub{text-align:center;color:rgba(255,236,232,.7);font-size:14px;margin:6px 0 24px}
+#lg label{display:block;font-size:12px;color:rgba(255,236,232,.72);margin:14px 0 6px 4px}
+#lg input[type=email],#lg input[type=password],#lg input[type=text]{width:100%;min-height:50px;border:1px solid rgba(255,232,228,.22);border-radius:14px;padding:12px 15px;font:inherit;font-size:16px;color:#fff7f3;background:rgba(255,248,245,.07);outline:0;transition:border-color .25s,background .25s,box-shadow .25s}
+#lg input:focus{border-color:rgba(255,245,240,.6);background:rgba(255,248,245,.12);box-shadow:0 0 0 4px rgba(255,220,210,.10)}
+#lg input::placeholder{color:rgba(255,236,232,.42)}
+#lg input:-webkit-autofill{-webkit-text-fill-color:#fff7f3;-webkit-box-shadow:0 0 0 40px #5a2a4a inset;caret-color:#fff7f3}
+#lg .pw{position:relative}#lg .pw input{padding-right:76px}#lg .pw button{position:absolute;right:9px;top:50%;transform:translateY(-50%);border:0;background:rgba(255,248,245,.13);border-radius:99px;padding:5px 12px;cursor:pointer;font:inherit;font-size:12px;color:#fff7f3}
+#lg .pw button:hover{background:rgba(255,248,245,.22)}
+#lg .keep{display:flex;gap:9px;align-items:center;margin:16px 0 20px 4px;font-size:13px;color:rgba(255,236,232,.75);cursor:pointer}
+#lg .keep input{width:16px;height:16px;margin:0;accent-color:#f2c3b0}
+#lg .go{width:100%;min-height:50px;border:0;border-radius:999px;background:#fbefe9;color:#4a1d38;font:inherit;font-size:15px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 24px rgba(16,4,12,.25);transition:background .25s,transform .25s}
+#lg .go:hover:not([disabled]){background:#fff;transform:translateY(-1px)}
+#lg .go[disabled]{opacity:.75;cursor:default}
+#lg .err{min-height:22px;margin-top:10px;color:#ffb2a8;font-size:13px;text-align:center}
+#lg .fine{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px;padding-top:16px;border-top:1px solid rgba(255,232,228,.14);font-size:12px;color:rgba(255,236,232,.6);text-align:center}
+#lg .tag{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,236,232,.45)}
+#lg .sp{width:16px;height:16px;border:2px solid rgba(74,29,56,.3);border-top-color:#4a1d38;border-radius:50%;animation:sp 1s linear infinite;display:none}
 @keyframes sp{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:no-preference){#lg .side form{animation:in .6s cubic-bezier(.2,.7,.2,1) both}@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
-@media (max-width:820px){#lg{grid-template-columns:minmax(0,1fr)}#lg .art{min-height:auto}#lg .cards{display:none}}
+@media (prefers-reduced-motion:no-preference){#lg form{animation:lgin .9s cubic-bezier(.25,.8,.25,1) both}@keyframes lgin{0%{opacity:0;filter:blur(14px);transform:translateY(8px) scale(.98)}100%{opacity:1;filter:none;transform:none}}}
+@media (prefers-reduced-motion:reduce){#lg .sky i{animation:none}}
+@media (max-width:480px){#lg form{padding:32px 22px 24px}#lg .logos .lm{height:50px}#lg .logos .lc{height:24px}#lg h1{font-size:26px}}
 </style>
 </head>
 <body>
 <div id="lg">
-  <section class="art" aria-hidden="true">
-    <div class="brandrow"><img class="lm" src="mrg-light.png" alt="Maria Rocha Realtor"><i></i><img class="lc" src="micasa-light.png" alt="Mi Casa, Iowa"></div>
-    <div>
-      <h1>Social Command Center</h1>
-      <div style="opacity:.8;max-width:440px">Stats, trending topics and your content plan for TikTok, Instagram and Facebook, refreshed every morning at 5:00 AM.</div>
-      <div class="cards"><div style="background:#fdeeff"><b>Stats</b><span>Every platform</span></div><div style="background:#f4ebe6"><b>Trends</b><span>Your niche, weekly</span></div><div style="background:#d0c0b1"><b>Plan</b><span>Ideas to calendar</span></div></div>
-    </div>
-    <div style="opacity:.6;font-size:13px">Private team dashboard</div>
-  </section>
-  <section class="side">
-    <form id="lf" novalidate>
-      <div class="logos"><img class="lm" src="mrg-dark.png" alt="Maria Rocha Realtor"><i></i><img class="lc" src="micasa-dark.png" alt="Mi Casa, Iowa"></div>
-      <h2>Welcome back</h2>
-      <p>Sign in with the team login to open the dashboard.</p>
-      <label for="em">Email</label>
-      <input type="email" id="em" autocomplete="username" placeholder="marketing@mariarochagroup.com" required>
-      <label for="pw">Password</label>
-      <div class="pw"><input type="password" id="pw" autocomplete="current-password" required><button type="button" id="sh" aria-label="Show password">Show</button></div>
-      <label class="keep"><input type="checkbox" id="kp"> Keep me signed in on this device</label>
-      <button class="go" id="go" type="submit"><span class="sp" id="sp"></span><span id="gl">Sign in</span></button>
-      <div class="err" id="er" role="alert"></div>
-      <div class="fine">Everything on this site is encrypted. Only team members with a login can open it. Need the password? Ask the marketing team.</div>
-    </form>
-  </section>
+  <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+  <form id="lf" novalidate>
+    <div class="logos"><img class="lm" src="mrg-light.png" alt="Maria Rocha Realtor"><i></i><img class="lc" src="micasa-light.png" alt="Mi Casa, Iowa"></div>
+    <h1>Social Command Center</h1>
+    <p class="sub">Sign in with the team login</p>
+    <label for="em">Email</label>
+    <input type="email" id="em" autocomplete="username" placeholder="you@mariarochagroup.com" required>
+    <label for="pw">Password</label>
+    <div class="pw"><input type="password" id="pw" autocomplete="current-password" required><button type="button" id="sh" aria-label="Show password">Show</button></div>
+    <label class="keep"><input type="checkbox" id="kp"> Keep me signed in on this device</label>
+    <button class="go" id="go" type="submit"><span class="sp" id="sp"></span><span id="gl">Sign in</span></button>
+    <div class="err" id="er" role="alert"></div>
+    <div class="fine"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private and encrypted · Ask marketing for access</div>
+  </form>
+  <div class="tag" aria-hidden="true">Stats · Trends · Plan — refreshed every morning</div>
 </div>
 <script>
 {
